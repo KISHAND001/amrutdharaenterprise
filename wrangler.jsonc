@@ -1,0 +1,8 @@
+{
+  "name": "amrutdharaenterprise",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./dist/amrutdharaenterprise/browser",
+    "not_found_handling": "single-page-application"
+  }
+}

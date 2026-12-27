@@ -1,0 +1,84 @@
+<section class="container-fluid bg-breadcrumb">
+  <div class="container text-center py-5" style="max-width: 900px;">
+    <h1 class="text-white display-4 mb-4">Contact Our Team</h1>
+    <ol class="breadcrumb d-flex justify-content-center mb-0">
+      <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+      <li class="breadcrumb-item active text-primary">Contact</li>
+    </ol>
+  </div>
+</section>
+
+<section class="container-fluid contact bg-light py-5">
+  <div class="container py-5">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <div class="pb-4">
+          <h2 class="text-uppercase text-primary">Let's connect</h2>
+          <h3 class="display-5 text-capitalize mb-3">Tell us what you need</h3>
+          <p>Share your category, capacity or application and our team can follow up with you.</p>
+        </div>
+        @if(success) {
+          <div class="alert alert-success">{{success}}</div>
+        }
+        @if(error) {
+          <div class="alert alert-danger">{{error}}</div>
+        }
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control border-0" id="contact-name" formControlName="name" placeholder="Your Name">
+                <label for="contact-name">Your Name</label>
+              </div>
+              <small class="text-danger" *ngIf="invalid('name')">Name is required.</small>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="email" class="form-control border-0" id="contact-email" formControlName="email" placeholder="Your Email">
+                <label for="contact-email">Your Email</label>
+              </div>
+              <small class="text-danger" *ngIf="invalid('email')">Enter a valid email.</small>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="tel" class="form-control border-0" id="contact-phone" formControlName="phone" placeholder="Phone">
+                <label for="contact-phone">Phone</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control border-0" id="contact-subject" formControlName="subject" placeholder="Product or category">
+                <label for="contact-subject">Product or category</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-floating">
+                <textarea class="form-control border-0" id="contact-message" formControlName="message" placeholder="Your message" style="height: 175px"></textarea>
+                <label for="contact-message">Your requirement</label>
+              </div>
+              <small class="text-danger" *ngIf="invalid('message')">Message is required.</small>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-primary w-100 py-3" [disabled]="sending">{{sending ? 'Sending...' : 'Send Enquiry'}}</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-5">
+        <div class="d-inline-flex rounded bg-white w-100 p-4 mb-4">
+          <i class="fas fa-phone-alt fa-2x text-secondary me-4"></i>
+          <div><h4>Phone</h4><a href="tel:9879147882" class="mb-0">98791 47882</a></div>
+        </div>
+        <div class="d-inline-flex rounded bg-white w-100 p-4 mb-4">
+          <i class="fas fa-envelope fa-2x text-secondary me-4"></i>
+          <div><h4>Email</h4><p class="mb-0">Contact us through the enquiry form.</p></div>
+        </div>
+        <div class="bg-white rounded p-4">
+          <h4>Product categories</h4>
+          <p class="mb-2">RO Plant · Atta Chakki · Geyser</p>
+          <p class="mb-0">Include the product name and required capacity in your message for a more useful response.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

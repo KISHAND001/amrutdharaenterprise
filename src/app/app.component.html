@@ -1,0 +1,186 @@
+<header class="container-fluid position-relative p-0">
+  <nav
+    class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0 app-navbar"
+    [class.sticky-top]="isSticky"
+    [class.shadow-sm]="isSticky"
+  >
+    <a class="navbar-brand p-0" routerLink="/">
+      <h1 class="text-primary mb-0"><i class="fas fa-hand-holding-water me-3"></i>Amrutdhara</h1>
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarCollapse"
+      aria-controls="navbarCollapse"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="fa fa-bars"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+      <div class="navbar-nav ms-auto py-0">
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-item nav-link"
+        >Home</a>
+        <a routerLink="/about" routerLinkActive="active" class="nav-item nav-link">About</a>
+        <div class="nav-item dropdown">
+          <button
+            class="nav-link dropdown-toggle border-0 bg-transparent"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >Products</button>
+          <div class="dropdown-menu m-0">
+            <a class="dropdown-item" routerLink="/products">All products</a>
+            @for (category of categoryMenus; track category.name) {
+              <div class="dropdown-divider"></div>
+              <a
+                class="dropdown-item fw-bold"
+                routerLink="/products"
+                [queryParams]="{ category: category.name }"
+              >{{ category.name }}</a>
+              @for (subCategory of category.subCategories; track subCategory) {
+                <a
+                  class="dropdown-item ps-4"
+                  routerLink="/products"
+                  [queryParams]="{ category: category.name, subCategory: subCategory }"
+                >{{ subCategory }}</a>
+              }
+            }
+          </div>
+        </div>
+        <a routerLink="/contact" routerLinkActive="active" class="nav-item nav-link">Contact</a>
+      </div>
+      <div class="d-none d-xl-flex me-3">
+        <div class="d-flex flex-column pe-3 border-end border-primary">
+          <span class="text-body">Talk to our team</span>
+          <a href="tel:9879147882"><span class="text-primary">98791 47882</span></a>
+        </div>
+      </div>
+      <button
+        class="btn btn-primary btn-md-square d-flex flex-shrink-0 mb-3 mb-lg-0 rounded-circle me-3"
+        type="button"
+        data-bs-toggle="modal"
+        data-bs-target="#searchModal"
+        aria-label="Search products"
+      ><i class="fas fa-search"></i></button>
+      <a class="btn btn-primary rounded-pill d-inline-flex flex-shrink-0 py-2 px-4" routerLink="/contact">Get a Quote</a>
+    </div>
+  </nav>
+</header>
+
+<router-outlet></router-outlet>
+
+<div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content rounded-0">
+      <div class="modal-header">
+        <h2 class="modal-title h4 mb-0" id="searchModalLabel">Search products</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex align-items-center">
+        <form class="input-group w-75 mx-auto" (ngSubmit)="searchProducts()">
+          <input
+            class="form-control p-3"
+            type="search"
+            name="productSearch"
+            [(ngModel)]="searchTerm"
+            placeholder="Search by name, category or capacity"
+            aria-label="Search products"
+          >
+          <button
+            class="btn btn-primary px-4"
+            type="submit"
+            data-bs-dismiss="modal"
+            aria-label="Submit product search"
+          ><i class="fa fa-search"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="container-fluid footer py-5">
+  <div class="container py-5">
+    <div class="row g-5 mb-5 align-items-center">
+      <div class="col-lg-7">
+        <h2 class="text-white h3 mb-2">Looking for the right product?</h2>
+        <p class="mb-0">Tell us about your water, milling or heating requirement.</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="d-flex flex-wrap align-items-center justify-content-lg-end gap-3">
+          <a class="btn btn-secondary rounded-pill py-2 px-4" routerLink="/contact">Request a quote</a>
+          <a class="btn btn-outline-light rounded-pill py-2 px-4" href="tel:9879147882">
+            <i class="fas fa-phone-alt me-2"></i>98791 47882
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-md-6 col-lg-6 col-xl-3">
+        <div class="footer-item d-flex flex-column">
+          <div>
+            <h3 class="text-white mb-4"><i class="fas fa-hand-holding-water text-primary me-3"></i>Amrutdhara</h3>
+            <p class="mb-3">Commercial and industrial RO plants, atta chakki and geyser options in one product catalogue.</p>
+          </div>
+          <a class="btn btn-primary rounded-pill align-self-start py-2 px-4" routerLink="/about">About us</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-6 col-xl-3">
+        <div class="footer-item d-flex flex-column">
+          <h4 class="text-white mb-4">Explore</h4>
+          <a routerLink="/"><i class="fas fa-angle-right me-2"></i>Home</a>
+          <a routerLink="/about"><i class="fas fa-angle-right me-2"></i>About us</a>
+          <a routerLink="/products"><i class="fas fa-angle-right me-2"></i>All products</a>
+          <a routerLink="/contact"><i class="fas fa-angle-right me-2"></i>Contact</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-6 col-xl-3">
+        <div class="footer-item d-flex flex-column">
+          <h4 class="text-white mb-4">Product categories</h4>
+          @for (category of categoryMenus; track category.name) {
+            <a routerLink="/products" [queryParams]="{ category: category.name }">
+              <i class="fas fa-angle-right me-2"></i>{{ category.name }}
+            </a>
+          }
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-6 col-xl-3">
+        <div class="footer-item d-flex flex-column">
+          <h4 class="text-white mb-4">Contact us</h4>
+          <a href="tel:9879147882"><i class="fas fa-phone-alt me-2"></i>98791 47882</a>
+          <a routerLink="/contact"><i class="fas fa-envelope me-2"></i>Send an enquiry</a>
+          <p class="mt-3">For product selection, include your application and preferred capacity in your enquiry.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="container-fluid copyright py-4">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-6 text-center text-md-start">
+        <span class="text-body">&copy; {{ year }} Amrutdhara Enterprise. All rights reserved.</span>
+      </div>
+      <div class="col-md-6 text-center text-md-end text-body">
+        Designed by <a class="border-bottom text-white" href="https://htmlcodex.com">HTML Codex</a>
+        Distributed by <a class="border-bottom text-white" href="https://themewagon.com">ThemeWagon</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (showBackToTop) {
+  <button
+    type="button"
+    class="btn btn-secondary btn-lg-square rounded-circle back-to-top"
+    aria-label="Back to top"
+    (click)="scrollToTop()"
+  ><i class="fa fa-arrow-up"></i></button>
+}

@@ -1,0 +1,155 @@
+<section class="container-fluid bg-breadcrumb">
+  <div class="container text-center py-5" style="max-width: 900px;">
+    <h1 class="text-white display-4 mb-4">Product Collection</h1>
+    <ol class="breadcrumb d-flex justify-content-center mb-0">
+      <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+      <li class="breadcrumb-item active text-primary">Products</li>
+    </ol>
+  </div>
+</section>
+
+@if (category === 'Geyser') {
+  <section class="container-fluid feature bg-light py-5">
+    <div class="container py-5">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5">
+          <img
+            [src]="imageUrl('/Images/Geyser/Comparison/gas-vs-electric-geyser.jpg')"
+            class="img-fluid rounded w-100"
+            alt="Gas geyser and electric geyser comparison"
+            loading="lazy"
+          >
+          <p class="small mt-3 mb-0">
+            Reference:
+            <a href="https://www.reliancedigital.in/c/resource-center/bg/gas-vs-electric-geyser" target="_blank" rel="noopener noreferrer">
+              Reliance Digital geyser guide
+            </a>
+          </p>
+        </div>
+        <div class="col-lg-7">
+          <h4 class="text-uppercase text-primary">Geyser guide</h4>
+          <h2 class="display-5 text-capitalize mb-3">Gas geyser vs electric geyser</h2>
+          <p>Compare the fuel, installation and usage requirements before choosing a geyser. Exact performance and safety features vary by model.</p>
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle bg-white mb-0">
+              <caption class="caption-top">General comparison; check the selected model's manual and specifications.</caption>
+              <thead class="table-primary">
+                <tr>
+                  <th scope="col">Factor</th>
+                  <th scope="col">Gas geyser</th>
+                  <th scope="col">Electric geyser</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Heating</th>
+                  <td>Usually heats water on demand.</td>
+                  <td>Available as storage or instant models.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Supply</th>
+                  <td>LPG or piped gas, with proper ventilation.</td>
+                  <td>Electric supply and suitable wiring.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Power cut</th>
+                  <td>May continue on fuel; ignition requirements depend on the model.</td>
+                  <td>Needs electricity to heat water.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Typical fit</th>
+                  <td>Higher hot-water use or homes with frequent power cuts.</td>
+                  <td>Homes with reliable electricity and a simpler installation setup.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Safety</th>
+                  <td>Use the specified exhaust/ventilation and model safety shut-off features.</td>
+                  <td>Check for thermostat, pressure-release valve and overheat protection.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Running cost</th>
+                  <td colspan="2">Depends on daily use and local gas or electricity rates; compare for your household.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small text-muted mt-3 mb-0">
+            Gas combustion can produce carbon monoxide. Have either type installed by a qualified technician and follow its manufacturer instructions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<section class="container-fluid product py-5">
+  <div class="container py-5">
+    <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+      <h2 class="text-uppercase text-primary">Browse equipment</h2>
+      <p class="display-5 text-capitalize mb-3">Find products by category and use</p>
+      <p>Choose a main category and subcategory, or search by product name, capacity or details.</p>
+    </div>
+
+    <div class="row g-3 justify-content-center mb-5">
+      <div class="col-md-4">
+        <label class="form-label" for="product-category">Main category</label>
+        <select id="product-category" class="form-select" [ngModel]="category" (ngModelChange)="setCategory($event)">
+          <option value="">All categories</option>
+          @for(item of categories; track item) {
+            <option [value]="item">{{item}}</option>
+          }
+        </select>
+      </div>
+      @if(subCategories.length) {
+        <div class="col-md-4">
+          <label class="form-label" for="product-subcategory">Subcategory</label>
+          <select id="product-subcategory" class="form-select" [(ngModel)]="subCategory" (ngModelChange)="load()">
+            <option value="">All {{category}} products</option>
+            @for(item of subCategories; track item) {
+              <option [value]="item">{{item}}</option>
+            }
+          </select>
+        </div>
+      }
+      <div class="col-md-4">
+        <label class="form-label" for="product-search">Search products</label>
+        <input id="product-search" class="form-control" [(ngModel)]="search" (ngModelChange)="load()" placeholder="Name, capacity or keyword">
+      </div>
+    </div>
+
+    @if(error) {
+      <div class="alert alert-warning">{{error}}</div>
+    } @else if(loading) {
+      <p class="text-center">Loading products...</p>
+    } @else if(products.length) {
+      <div class="row g-4 justify-content-center">
+        @for(product of products; track product.id) {
+          <div class="col-md-6 col-xl-4">
+            <article class="product-item h-100">
+              @if(product.imageUrl) {
+                <img [src]="imageUrl(product.imageUrl)" class="img-fluid w-100 product-api-image" [alt]="product.name" loading="lazy">
+              } @else {
+                <div class="product-image-placeholder">
+                  <i [class]="product.icon + ' text-primary'"></i>
+                  <span>Product image coming soon</span>
+                </div>
+              }
+              <div class="product-content bg-light text-center rounded-bottom p-4">
+                <p class="text-uppercase text-primary mb-2">{{product.category}} · {{product.subCategory}}</p>
+                <h3 class="h4 d-inline-block mb-3">{{product.name}}</h3>
+                <p class="text-primary fw-bold mb-3">{{product.capacity}}</p>
+                <p class="mb-3">{{product.description}}</p>
+                <a [routerLink]="['/products',product.id]" class="btn btn-secondary rounded-pill py-2 px-4">View Details</a>
+              </div>
+            </article>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="text-center py-5">
+        <h3>No products found</h3>
+        <p>Try another category or search term. New products can be added in the API product data.</p>
+      </div>
+    }
+  </div>
+</section>

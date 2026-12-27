@@ -1,0 +1,1 @@
+Place reusable buttons, product cards, loading indicators, and confirmation dialogs here.

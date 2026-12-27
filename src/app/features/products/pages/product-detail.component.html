@@ -1,0 +1,58 @@
+<section class="container-fluid bg-breadcrumb">
+  <div class="container text-center py-5" style="max-width: 900px;">
+    <h1 class="text-white display-4 mb-4">Product Details</h1>
+    <ol class="breadcrumb d-flex justify-content-center mb-0">
+      <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+      <li class="breadcrumb-item"><a routerLink="/products">Products</a></li>
+      <li class="breadcrumb-item active text-primary">{{product?.name ?? 'Details'}}</li>
+    </ol>
+  </div>
+</section>
+
+<section class="container-fluid product py-5">
+  <div class="container py-5">
+    <a routerLink="/products" [queryParams]="product ? {category:product.category,subCategory:product.subCategory} : {}" class="btn btn-outline-primary rounded-pill mb-4">
+      <i class="fa fa-arrow-left me-2"></i>Back to products
+    </a>
+    @if(product) {
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5">
+          <div class="product-item">
+            @if(product.imageUrl) {
+              <img class="img-fluid w-100 detail-photo" [src]="imageUrl(product.imageUrl)" [alt]="product.name">
+            } @else {
+              <div class="product-image-placeholder">
+                <i [class]="product.icon + ' text-primary'"></i>
+                <span>Product image coming soon</span>
+              </div>
+            }
+          </div>
+          @if(product.sourceUrl) {
+            <p class="image-credit"><a [href]="product.sourceUrl" target="_blank" rel="noopener noreferrer">View supplier product listing</a></p>
+          }
+        </div>
+        <div class="col-lg-7">
+          <p class="text-uppercase text-primary fw-bold">{{product.category}} · {{product.subCategory}}</p>
+          <h2 class="display-5 text-capitalize mb-3">{{product.name}}</h2>
+          <p class="lead">{{product.description}}</p>
+          <div class="bg-light rounded p-4 mb-4">
+            <span class="text-uppercase text-primary fw-bold">Capacity / model</span>
+            <p class="h4 mb-0 mt-2">{{product.capacity}}</p>
+          </div>
+          <h3 class="h4 mb-3">Features & specifications</h3>
+          <ul class="list-group list-group-flush mb-4">
+            @for(feature of features; track feature) {
+              <li class="list-group-item bg-transparent"><i class="fas fa-check text-primary me-2"></i>{{feature}}</li>
+            }
+          </ul>
+          <p class="bg-light rounded p-3"><strong>Specification note:</strong> {{product.specificationNote}}</p>
+          <a class="btn btn-primary rounded-pill py-3 px-5 mt-2" routerLink="/contact" [queryParams]="{product:product.name}">Enquire about this product</a>
+        </div>
+      </div>
+    } @else if(error) {
+      <div class="alert alert-warning">{{error}}</div>
+    } @else {
+      <p class="text-center">Loading product...</p>
+    }
+  </div>
+</section>
